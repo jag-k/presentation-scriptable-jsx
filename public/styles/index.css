@@ -125,11 +125,6 @@ video.full-width {
 }
 
 .hljs-ln-numbers {
-  -webkit-touch-callout: none;
-  -webkit-user-select: none;
-  -khtml-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
   user-select: none;
 
   text-align: center;
@@ -242,7 +237,7 @@ ul.links {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
   grid-template-rows: repeat(2, 1fr) min-content;
-  grid-template-areas: 
+  grid-template-areas:
     "st s l l xl xl xl xl"
     "m m l l xl xl xl xl"
     "mt mt lt lt xlt xlt xlt xlt"
@@ -267,7 +262,17 @@ ul.links {
   display: none;
 }
 
+@property --code-highlight-opacity {
+  initial-value: 0.25;
+  syntax: '<number>';
+  inherits: true;
+}
 
+@property --code-highlight-time {
+  initial-value: 0.5s;
+  syntax: '<time>';
+  inherits: true;
+}
 
 code[data-spotlight-code] {
   --code-highlight-o: var(--code-highlight-opacity, 0.25);
@@ -282,7 +287,7 @@ code[data-spotlight-code] {
       animation: code-highlight var(--code-highlight-time, 0.5s);
       animation-play-state: running;
     }
-    
+
     &  tr.spotlight-code.active {
       opacity: 1;
       animation: none;
@@ -309,5 +314,8 @@ pre:has(table.hljs-ln) {
   100% {
     opacity: var(--code-highlight-o, 0);
   }
+}
 
+.nowrap {
+  white-space: nowrap;
 }
